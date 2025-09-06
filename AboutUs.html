@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - AyurBot Trace</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3a8a6a',
+            primaryLight: '#4daa82',
+            primaryDark: '#2a6b52',
+            secondary: '#ff9f43',
+            text: '#2d3436',
+            textLight: '#636e72',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+    
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+    
+    .delay-300 {
+      animation-delay: 0.3s;
+    }
+    
+    .delay-400 {
+      animation-delay: 0.4s;
+    }
+    
+    .delay-500 {
+      animation-delay: 0.5s;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #2a6b52 0%, #3a8a6a 100%);
+    }
+    
+    .value-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .value-card:hover .value-icon {
+      transform: scale(1.1);
+    }
+    
+    .team-card:hover .team-img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans text-text">
+  <!-- Navigation Bar -->
+  <nav class="bg-primaryDark text-white py-4 px-6 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <div class="flex items-center">
+        <img src="public/logo.jpg" alt="Logo" class="h-10 w-10 rounded-md mr-3">
+        <span class="text-xl font-bold">AyurBot Trace</span>
+      </div>
+      <div class="hidden md:flex space-x-6">
+        <a href="#" class="hover:text-secondary transition">Home</a>
+        <a href="#" class="hover:text-secondary transition">About</a>
+        <a href="#" class="hover:text-secondary transition">Services</a>
+        <a href="#" class="hover:text-secondary transition">Contact</a>
+      </div>
+      <div class="md:hidden">
+        <button class="text-white focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mx-auto px-4 py-12">
+    <!-- Hero Section -->
+    <div class="gradient-bg text-white rounded-2xl p-8 md:p-12 mb-12 relative overflow-hidden fade-in">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-white rounded-full -mt-36 -mr-36"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-white rounded-full -mb-48 -ml-48"></div>
+      </div>
+      <div class="relative z-10">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-6">About AyurBot Trace</h1>
+        <p class="text-xl max-w-3xl opacity-95">
+          We blend ancient Ayurvedic wisdom with cutting-edge blockchain technology to create a transparent, authentic, and sustainable traceability system — from soil to shelf.
+        </p>
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+      <div class="bg-white rounded-2xl p-8 shadow-lg transition-transform hover:-translate-y-1 fade-in delay-100">
+        <div class="flex items-center mb-6">
+          <div class="bg-primaryLight bg-opacity-20 text-primary p-3 rounded-full mr-4">
+            <i class="fas fa-bullseye text-2xl"></i>
+          </div>
+          <h2 class="text-2xl font-serif font-bold text-primaryDark">Our Mission</h2>
+        </div>
+        <p class="text-textLight leading-relaxed">
+          To empower farmers, wild collectors, and Ayurvedic manufacturers by providing a blockchain-based platform that ensures every herb is authentic, sustainable, and geo-tagged from origin to formulation. We're committed to preserving the integrity of Ayurvedic medicine through technological innovation and ethical practices.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 shadow-lg transition-transform hover:-translate-y-1 fade-in delay-200">
+        <div class="flex items-center mb-6">
+          <div class="bg-primaryLight bg-opacity-20 text-primary p-3 rounded-full mr-4">
+            <i class="fas fa-eye text-2xl"></i>
+          </div>
+          <h2 class="text-2xl font-serif font-bold text-primaryDark">Our Vision</h2>
+        </div>
+        <p class="text-textLight leading-relaxed">
+          A world where every Ayurvedic herb carries a digital story of purity, sustainability, and trust — strengthening Ayurveda's global credibility. We envision a future where consumers can trace the journey of their herbal products with a simple scan, fostering transparency and accountability across the entire supply chain.
+        </p>
+      </div>
+    </div>
+
+    <!-- Our Story -->
+    <div class="bg-white rounded-2xl p-8 md:p-12 shadow-lg mb-16 fade-in delay-300">
+      <h2 class="text-3xl font-serif font-bold text-center text-primaryDark mb-12 relative pb-4">
+        Our Story
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded-full"></div>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="text-textLight mb-6 leading-relaxed">
+            AyurBot Trace was founded in 2020 by a team of Ayurvedic practitioners, blockchain developers, and sustainability advocates who shared a common concern: the growing problem of adulterated and mislabeled Ayurvedic herbs in the global market.
+          </p>
+          <p class="text-textLight mb-6 leading-relaxed">
+            Recognizing that ancient healing traditions needed modern solutions, we developed a platform that combines geo-tracking, blockchain technology, and quality testing to create an immutable record of every herb's journey from collection to consumer.
+          </p>
+          <p class="text-textLight leading-relaxed">
+            Today, we partner with over 200 farms and wild collection groups across India, helping them demonstrate the authenticity and quality of their products while receiving fair compensation for their work.
+          </p>
+        </div>
+        <div class="bg-gray-100 rounded-xl h-64 md:h-80 flex items-center justify-center">
+          <i class="fas fa-seedling text-6xl text-primary"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="mb-16 fade-in delay-400">
+      <h2 class="text-3xl font-serif font-bold text-center text-primaryDark mb-12 relative pb-4">
+        Our Core Values
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded-full"></div>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="value-card bg-white rounded-2xl p-6 shadow-lg text-center transition-transform hover:-translate-y-1">
+          <div class="value-icon bg-primaryLight bg-opacity-20 text-primary p-4 rounded-full inline-flex items-center justify-center mb-4">
+            <i class="fas fa-shield-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-primaryDark mb-3">Transparency</h3>
+          <p class="text-textLight text-sm">
+            Every step of the herb's journey is visible, verifiable, and tamper-proof through our blockchain technology.
+          </p>
+        </div>
+
+        <div class="value-card bg-white rounded-2xl p-6 shadow-lg text-center transition-transform hover:-translate-y-1">
+          <div class="value-icon bg-primaryLight bg-opacity-20 text-primary p-4 rounded-full inline-flex items-center justify-center mb-4">
+            <i class="fas fa-seedling text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-primaryDark mb-3">Authenticity</h3>
+          <p class="text-textLight text-sm">
+            We combat adulteration and false claims through rigorous verification processes.
+          </p>
+        </div>
+
+        <div class="value-card bg-white rounded-2xl p-6 shadow-lg text-center transition-transform hover:-translate-y-1">
+          <div class="value-icon bg-primaryLight bg-opacity-20 text-primary p-4 rounded-full inline-flex items-center justify-center mb-4">
+            <i class="fas fa-globe-asia text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-primaryDark mb-3">Sustainability</h3>
+          <p class="text-textLight text-sm">
+            We promote ethical wildcrafting, organic farming, and fair trade practices.
+          </p>
+        </div>
+
+        <div class="value-card bg-white rounded-2xl p-6 shadow-lg text-center transition-transform hover:-translate-y-1">
+          <div class="value-icon bg-primaryLight bg-opacity-20 text-primary p-4 rounded-full inline-flex items-center justify-center mb-4">
+            <i class="fas fa-lightbulb text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-primaryDark mb-3">Innovation</h3>
+          <p class="text-textLight text-sm">
+            We continuously explore new technologies to enhance traceability and quality verification.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Impact -->
+    <div class="bg-primaryLight bg-opacity-10 rounded-2xl p-8 md:p-12 mb-16 fade-in delay-500">
+      <h2 class="text-3xl font-serif font-bold text-center text-primaryDark mb-12 relative pb-4">
+        Our Impact
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded-full"></div>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 text-center shadow-md">
+          <div class="text-4xl font-bold text-primary mb-2">250+</div>
+          <h3 class="text-lg font-semibold text-primaryDark mb-2">Partner Farms & Collectors</h3>
+          <p class="text-textLight text-sm">Working with sustainable herb sources across India</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 text-center shadow-md">
+          <div class="text-4xl font-bold text-primary mb-2">15K+</div>
+          <h3 class="text-lg font-semibold text-primaryDark mb-2">Herb Collections Tracked</h3>
+          <p class="text-textLight text-sm">With complete provenance from source to product</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 text-center shadow-md">
+          <div class="text-4xl font-bold text-primary mb-2">98%</div>
+          <h3 class="text-lg font-semibold text-primaryDark mb-2">Authentication Rate</h3>
+          <p class="text-textLight text-sm">Of herbs verified through our quality testing process</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 text-center shadow-md">
+          <div class="text-4xl font-bold text-primary mb-2">42%</div>
+          <h3 class="text-lg font-semibold text-primaryDark mb-2">Income Increase</h3>
+          <p class="text-textLight text-sm">For farmers using our transparent pricing system</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="mb-16">
+      <h2 class="text-3xl font-serif font-bold text-center text-primaryDark mb-12 relative pb-4">
+        Our Leadership
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded-full"></div>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="team-card bg-white rounded-2xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1">
+          <div class="team-img bg-gray-200 h-56 flex items-center justify-center transition-transform">
+            <i class="fas fa-user text-5xl text-primary"></i>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold text-primaryDark mb-1">Dr. Priya Sharma</h3>
+            <p class="text-primary font-medium mb-2">Founder & CEO</p>
+            <p class="text-textLight text-sm">15+ years in Ayurvedic medicine</p>
+          </div>
+        </div>
+
+        <div class="team-card bg-white rounded-2xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1">
+          <div class="team-img bg-gray-200 h-56 flex items-center justify-center transition-transform">
+            <i class="fas fa-user text-5xl text-primary"></i>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold text-primaryDark mb-1">Rajiv Mehta</h3>
+            <p class="text-primary font-medium mb-2">CTO</p>
+            <p class="text-textLight text-sm">Blockchain and supply chain expert</p>
+          </div>
+        </div>
+
+        <div class="team-card bg-white rounded-2xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1">
+          <div class="team-img bg-gray-200 h-56 flex items-center justify-center transition-transform">
+            <i class="fas fa-user text-5xl text-primary"></i>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold text-primaryDark mb-1">Ananya Patel</h3>
+            <p class="text-primary font-medium mb-2">Head of Sustainability</p>
+            <p class="text-textLight text-sm">Environmental science background</p>
+          </div>
+        </div>
+
+        <div class="team-card bg-white rounded-2xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1">
+          <div class="team-img bg-gray-200 h-56 flex items-center justify-center transition-transform">
+            <i class="fas fa-user text-5xl text-primary"></i>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold text-primaryDark mb-1">Vikram Singh</h3>
+            <p class="text-primary font-medium mb-2">Head of Farmer Relations</p>
+            <p class="text-textLight text-sm">Agricultural economics specialist</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="gradient-bg text-white rounded-2xl p-8 md:p-12 text-center fade-in">
+      <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6">Join Us in Revolutionizing Ayurvedic Traceability</h2>
+      <p class="text-xl max-w-2xl mx-auto mb-8 opacity-95">
+        Whether you're a farmer, manufacturer, practitioner, or consumer, you can be part of the movement toward transparent and authentic Ayurvedic products.
+      </p>
+      <a href="#" class="inline-block bg-white text-primaryDark font-semibold py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1">
+        Get in Touch
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-primaryDark text-white py-12 mt-16">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <img src="https://placehold.co/40x40" alt="Logo" class="h-10 w-10 rounded-md mr-3">
+            <span class="text-xl font-bold">AyurBot Trace</span>
+          </div>
+          <p class="text-primaryLight text-sm">
+            Blockchain traceability for Ayurvedic herbs from soil to shelf.
+          </p>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-primaryLight hover:text-white transition">Home</a></li>
+            <li><a href="AboutUs.html" class="text-primaryLight hover:text-white transition">About Us</a></li>
+            <li><a href="ContactUs.html" class="text-primaryLight hover:text-white transition">Contact</a></li>
+            <li><a href="policy.html" class="text-primaryLight hover:text-white transition">policy/terms</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Services</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-primaryLight hover:text-white transition">Herb Collection</a></li>
+            <li><a href="#" class="text-primaryLight hover:text-white transition">Lab Testing</a></li>
+            <li><a href="#" class="text-primaryLight hover:text-white transition">Manufacturing</a></li>
+            <li><a href="#" class="text-primaryLight hover:text-white transition">Traceability</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-3 text-primaryLight"></i>
+              <span class="text-primaryLight text-sm">123 Ayurveda Street, Kerala, India</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-3 text-primaryLight"></i>
+              <span class="text-primaryLight text-sm">+91 98765 43210</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3 text-primaryLight"></i>
+              <span class="text-primaryLight text-sm">info@ayurbottrace.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-primary mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-primaryLight text-sm mb-4 md:mb-0">
+          &copy; 2023 AyurBot Trace. All rights reserved.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#" class="text-primaryLight hover:text-white transition">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="text-primaryLight hover:text-white transition">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="text-primaryLight hover:text-white transition">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="text-primaryLight hover:text-white transition">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

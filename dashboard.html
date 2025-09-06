@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyurBot Trace - Dashboard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+  <div class="flex flex-1">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 bg-green-800 text-white fixed h-full overflow-auto transition-all duration-300 z-10">
+      <div class="p-4 border-b border-green-700">
+        <div class="flex items-center">
+          <img src="public/logo.jpg" alt="Logo" class="h-10 w-10 rounded-md mr-3">
+          <h1 class="text-xl font-bold">AyurBot Trace</h1>
+        </div>
+      </div>
+      
+      <nav class="p-4">
+        <ul>
+          <li class="mb-2">
+            <a href="#dashboard" class="sidebar-link active" data-section="dashboard">
+              <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#collector" class="sidebar-link" data-section="collector">
+              <i class="fas fa-leaf mr-3"></i> Collector
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#lab" class="sidebar-link" data-section="lab">
+              <i class="fas fa-flask mr-3"></i> Lab Results
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#manufacturer" class="sidebar-link" data-section="manufacturer">
+              <i class="fas fa-industry mr-3"></i> Manufacturer
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#trace" class="sidebar-link" data-section="trace">
+              <i class="fas fa-search mr-3"></i> Trace/Verify
+            </a>
+          </li>
+          <li class="mb-2 mt-8">
+            <a href="about_us_page.html" class="sidebar-link">
+              <i class="fas fa-info-circle mr-3"></i> About Us
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="contact_us_page.html" class="sidebar-link">
+              <i class="fas fa-envelope mr-3"></i> Contact Us
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="policy_page.html" class="sidebar-link">
+              <i class="fas fa-shield-alt mr-3"></i> Privacy Policy
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-64 transition-all duration-300 flex flex-col">
+      <!-- Header -->
+      <header class="bg-white shadow-sm p-4 flex justify-between items-center sticky top-0 z-10">
+        <button id="sidebarToggle" class="text-green-800 focus:outline-none md:hidden">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        <div class="flex items-center">
+          <div class="mr-4 relative">
+            <button class="text-green-800 focus:outline-none">
+              <i class="fas fa-bell text-xl"></i>
+              <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full text-xs h-4 w-4 flex items-center justify-center">3</span>
+            </button>
+          </div>
+          <div class="relative">
+            <button class="flex items-center text-green-800 focus:outline-none">
+              <img src="https://ui-avatars.com/api/?name=User&background=3a8a6a&color=fff" alt="User" class="h-8 w-8 rounded-full mr-2">
+              <span class="hidden md:inline">User</span>
+              <i class="fas fa-chevron-down ml-2 text-sm"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Sections -->
+      <main class="p-4 md:p-6 flex-1">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section-content active">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-gray-500 text-sm">Total Collections</p>
+                  <h3 class="text-2xl font-bold" id="statsCollections">0</h3>
+                </div>
+                <i class="fas fa-leaf text-green-500 text-2xl"></i>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-gray-500 text-sm">Lab Tests</p>
+                  <h3 class="text-2xl font-bold" id="statsTests">0</h3>
+                </div>
+                <i class="fas fa-flask text-blue-500 text-2xl"></i>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-yellow-500">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-gray-500 text-sm">Batches</p>
+                  <h3 class="text-2xl font-bold" id="statsBatches">0</h3>
+                </div>
+                <i class="fas fa-industry text-yellow-500 text-2xl"></i>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-500">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-gray-500 text-sm">Trace Requests</p>
+                  <h3 class="text-2xl font-bold" id="statsTraces">0</h3>
+                </div>
+                <i class="fas fa-search text-purple-500 text-2xl"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+              <h3 class="text-lg font-semibold mb-4">Recent Collections</h3>
+              <div id="recentCollections">
+                <p class="text-gray-500 text-center py-4">No recent collections</p>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+              <h3 class="text-lg font-semibold mb-4">Recent Lab Tests</h3>
+              <div id="recentLabTests">
+                <p class="text-gray-500 text-center py-4">No recent lab tests</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collector Section -->
+        <section id="collector" class="section-content hidden">
+          <!-- Collector form content from your original code -->
+          <div class="header-stats">
+            <!-- Stats cards -->
+          </div>
+          <form id="collectorForm" class="card fade-in">
+            <!-- Form fields -->
+          </form>
+          <section class="card fade-in" id="recentCollectionsSection">
+            <!-- Recent collections -->
+          </section>
+        </section>
+
+        <!-- Lab Results Section -->
+        <section id="lab" class="section-content hidden">
+          <form id="labForm" class="card fade-in">
+            <!-- Lab form content from your original code -->
+          </form>
+          <section class="card fade-in">
+            <!-- Recent lab results -->
+          </section>
+        </section>
+
+        <!-- Manufacturer Section -->
+        <section id="manufacturer" class="section-content hidden">
+          <form id="batchForm" class="card">
+            <!-- Manufacturer form content from your original code -->
+          </form>
+          <section class="card" id="batchResult" style="display:none;">
+            <!-- Batch result -->
+          </section>
+          <section class="card">
+            <!-- Recent batches -->
+          </section>
+        </section>
+
+        <!-- Trace/Verify Section -->
+        <section id="trace" class="section-content hidden">
+          <section class="card">
+            <!-- Trace input form -->
+          </section>
+          <section id="traceResult" class="card">
+            <!-- Trace results -->
+          </section>
+        </section>
+      </main>
+
+        <!-- Footer -->
+      <footer class="bg-green-800 text-white p-6 mt-auto">
+        <div class="container mx-auto">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+              <img src="public/logo.jpg" alt="Logo" class="h-10 w-10 rounded-md mr-3">
+              <p class="text-lg font-semibold">AyurBot Trace</p>
+            </div>
+            <p class="text-green-200 italic">Blockchain traceability for Ayurvedic herbs</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+              <a href="farmer.html" class="text-white hover:text-green-200 transition">Collector</a>
+              <a href="lab.html" class="text-white hover:text-green-200 transition">Lab</a>
+              <a href="manufacturer.html" class="text-white hover:text-green-200 transition">Manufacturer</a>
+              <a href="trace.html" class="text-white hover:text-green-200 transition">Verify</a>
+            </div>
+          </div>
+          <div class="border-t border-green-700 mt-6 pt-6 flex flex-col md:flex-row justify-between items-center">
+            <p>&copy; 2023 AyurBot Trace. All rights reserved.</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+              <a href="about_us_page.html" class="text-green-200 hover:text-white transition text-sm">About Us</a>
+              <a href="contact_us_page.html" class="text-green-200 hover:text-white transition text-sm">Contact Us</a>
+              <a href="policy_page.html" class="text-green-200 hover:text-white transition text-sm">Privacy Policy</a>
+              <a href="#" class="text-green-200 hover:text-white transition text-sm">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/dashboard.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <!-- Section-specific scripts will be loaded dynamically -->
+</body>
+</html>

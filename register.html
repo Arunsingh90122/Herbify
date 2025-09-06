@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayurvedic Herbs - Modern Auth</title>
+  <link rel="stylesheet" href="css/register.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/2d5b7e0c59.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Side (Forms) -->
+    <div class="form-box">
+      <!-- Login Form -->
+      <form id="loginForm" class="form active">
+        <div class="form-header">
+          <h2>Welcome Back</h2>
+          <p>Enter your credentials to continue your wellness journey</p>
+        </div>
+
+        <div class="input-group">
+          <input type="email" required>
+          <label>Email</label>
+          <span class="underline"></span>
+        </div>
+
+        <div class="input-group password-group">
+          <input type="password" id="loginPassword" required>
+          <label>Password</label>
+          <span class="underline"></span>
+          <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox">
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn">
+          <span>Log in</span>
+          <div class="btn-animation"></div>
+        </button>
+
+        <div class="divider">
+          <span>Or continue with</span>
+        </div>
+<!-- login signup buttons -->
+<div class="social-login">
+  <!-- Google Login -->
+  <button type="button" class="social-btn gooogle">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24" height="24">
+      <path fill="#4285F4" d="M24 9.5c3.5 0 6.3 1.2 8.2 3.1l6.1-6.1C34.4 3.4 29.7 1.5 24 1.5 14.8 1.5 7 7.9 4.2 16.5l7.4 5.7c1.7-5.2 6.6-12.7 12.4-12.7z"/>
+      <path fill="#34A853" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.6 3.1-2.2 5.7-4.8 7.5l7.4 5.7c4.3-4 7.2-9.9 7.2-17.5z"/>
+      <path fill="#FBBC05" d="M11.6 28.3c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.4-5.7C2.9 16.1 1.5 20 1.5 23.5s1.4 7.4 2.7 10.5l7.4-5.7z"/>
+      <path fill="#EA4335" d="M24 46.5c6.5 0 12-2.1 16-5.8l-7.4-5.7c-2.2 1.5-5.1 2.3-8.6 2.3-5.8 0-10.7-3.5-12.4-8.7l-7.4 5.7c2.8 8.6 10.6 14.9 19.8 14.9z"/>
+    </svg>
+  </button>
+
+  <!-- GitHub Login -->
+  <button type="button" class="social-btn github">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+      <path fill="#181717" d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.41-1.27.75-1.56-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.36-5.25 5.65.42.36.8 1.1.8 2.22 0 1.6-.01 2.89-.01 3.28 0 .31.21.68.8.56A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+    </svg>
+  </button>
+</div>
+
+
+        <p class="switch">Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="form">
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Join us to discover the power of Ayurvedic herbs</p>
+        </div>
+
+        <div class="input-group">
+          <input type="text" required>
+          <label>Full Name</label>
+          <span class="underline"></span>
+        </div>
+
+        <div class="input-group">
+          <input type="email" required>
+          <label>Email</label>
+          <span class="underline"></span>
+        </div>
+
+        <div class="input-group">
+          <input type="tel" required>
+          <label>Phone</label>
+          <span class="underline"></span>
+        </div>
+
+        <div class="input-group password-group">
+          <input type="password" id="signupPassword" required>
+          <label>Password</label>
+          <span class="underline"></span>
+          <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('signupPassword', this)"></i>
+        </div>
+
+        <button type="submit" class="btn">
+          <span>Sign Up</span>
+          <div class="btn-animation"></div>
+        </button>
+
+        <p class="switch">Already have an account? <a href="#" onclick="showLogin()">Log in</a></p>
+      </form>
+    </div>
+
+    <!-- Right Side (Image & Content) -->
+    <div class="image-box">
+      <div class="image-content">
+        <div class="logo">
+          <i class="fas fa-leaf"></i>
+          <span>Ayurvedic Herbs</span>
+        </div>
+        <h2>Nature's Wisdom for Modern Wellness</h2>
+        <p>Discover the ancient healing power of Ayurvedic herbs and transform your wellbeing.</p>
+        <div class="floating-herbs">
+          <div class="herb-icon" style="--delay: 0s">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <div class="herb-icon" style="--delay: 1s">
+            <i class="fas fa-spa"></i>
+          </div>
+          <div class="herb-icon" style="--delay: 2s">
+            <i class="fas fa-mortar-pestle"></i>
+          </div>
+        </div>
+      </div>
+      <div class="image-overlay"></div>
+    </div>
+  </div>
+
+  <script src="js/register.js"></script>
+</body>
+</html>
